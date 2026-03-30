@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Flour & Flame</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --cream-bg: #FDF8F0;
+            --cream-card: #FFFFFF;
+            --brown-dark: #3E2723;
+            --brown-text: #5D4037;
+            --orange-primary: #D84315;
+            --orange-hover: #BF360C;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- Global Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--brown-text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Lora', serif;
+            color: var(--brown-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            background-color: var(--cream-card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--orange-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--orange-primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Products Header --- */
+        .products-hero {
+            text-align: center;
+            padding: 4rem 1rem 3rem;
+            background: linear-gradient(to bottom, #f7e8d0, var(--cream-bg));
+        }
+
+        .products-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .products-hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        /* --- Products Grid --- */
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background-color: var(--cream-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            color: var(--orange-primary);
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        /* --- Order Button --- */
+        .order-btn {
+            background-color: var(--orange-primary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: 2px solid var(--orange-primary);
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background-color: transparent;
+            color: var(--orange-primary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--brown-dark);
+            color: var(--cream-bg);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: var(--orange-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            margin: 0.3rem 0;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            opacity: 0.5;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--cream-card);
+                padding: 1.5rem 0;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .products-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Flour & Flame</div>
+            <div class="mobile-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Title Section -->
+    <section class="products-hero">
+        <h1>Our Products</h1>
+        <p>Freshly baked every morning using traditional methods and the finest local ingredients.</p>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section class="products-container">
+        <div class="product-grid">
+            
+            <!-- Chocolate Cake -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chocolate Cake" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Chocolate Cake</h3>
+                        <p class="price">Rs. 2500</p>
+                    </div>
+                    <button class="order-btn" onclick="location.href='contact.html'">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Vanilla Cake -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Vanilla Cake" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Vanilla Cake</h3>
+                        <p class="price">Rs. 2200</p>
+                    </div>
+                    <button class="order-btn" onclick="location.href='contact.html'">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Fresh Bread -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fresh Bread" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Fresh Bread</h3>
+                        <p class="price">Rs. 200</p>
+                    </div>
+                    <button class="order-btn" onclick="location.href='contact.html'">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Garlic Bread -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="images/bread.jpg"/photo-1573140247632-f8fd74997d5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Garlic Bread" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Garlic Bread</h3>
+                        <p class="price">Rs. 300</p>
+                    </div>
+                    <button class="order-btn" onclick="location.href='contact.html'">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Croissant -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="images/butter.jpg"/photo-1555507036-ab1f40ce88cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Croissant" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Butter Croissant</h3>
+                        <p class="price">Rs. 350</p>
+                    </div>
+                    <button class="order-btn" onclick="location.href='contact.html'">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Donuts -->
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="images/dou.jpg"/photo-1527515637462-cff94eecc1ac?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Donuts" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h3>Assorted Donuts</h3>
+                        <p class="price">Rs. 150</p>
+                    </div>
+                    <button class="order-btn" onclick="location.href='contact.html'">Order Now</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Flour & Flame</div>
+        <div class="footer-info">
+            <p>📍 Trinco Road, Batticaloa</p>
+            <p>📞 0768625368</p>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Flour & Flame Bakery. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+    </script>
+</body>
+</html>

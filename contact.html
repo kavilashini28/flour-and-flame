@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Flour & Flame</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --cream-bg: #FDF8F0;
+            --cream-card: #FFFFFF;
+            --brown-dark: #3E2723;
+            --brown-text: #5D4037;
+            --orange-primary: #D84315;
+            --orange-hover: #BF360C;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- Global Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--brown-text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Lora', serif;
+            color: var(--brown-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            background-color: var(--cream-card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--orange-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--orange-primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Page Header --- */
+        .contact-hero {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .contact-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Main Content --- */
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        /* --- Info Section --- */
+        .info-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            background-color: #F8E6E0;
+            color: var(--orange-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .item-text h4 {
+            font-size: 1.1rem;
+            color: var(--brown-dark);
+        }
+
+        .item-text p {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* --- Form Section --- */
+        .form-card {
+            background-color: var(--cream-card);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--orange-primary);
+            box-shadow: 0 0 0 3px rgba(216, 67, 21, 0.1);
+        }
+
+        .submit-btn {
+            background-color: var(--orange-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--orange-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- Map Section --- */
+        .map-section {
+            width: 100%;
+            height: 400px;
+            margin-bottom: 0;
+            background-color: #EEE;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(0.2);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--brown-dark);
+            color: var(--cream-bg);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: var(--orange-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            margin: 0.3rem 0;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            opacity: 0.5;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 850px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--cream-card);
+                padding: 1.5rem 0;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Flour & Flame</div>
+            <div class="mobile-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="contact-hero">
+        <h1>Contact Us</h1>
+    </section>
+
+    <!-- Main Contact Section -->
+    <div class="contact-wrapper">
+        
+        <!-- Info -->
+        <div class="info-section">
+            <h2>Get In Touch</h2>
+            <p style="margin-bottom: 2rem;">Have a question about our baked goods or want to place a custom cake order? We'd love to hear from you!</p>
+            
+            <div class="contact-item">
+                <div class="icon-circle">📍</div>
+                <div class="item-text">
+                    <h4>Our Location</h4>
+                    <p>Trinco Road, Batticaloa</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon-circle">📞</div>
+                <div class="item-text">
+                    <h4>Phone Number</h4>
+                    <p>0768625368</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <div class="icon-circle">✉️</div>
+                <div class="item-text">
+                    <h4>Email Address</h4>
+                    <p>flourandflame@gmail.com</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+            <form id="bakeryContactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <!-- Google Map Embed for Trinco Road, Batticaloa Area -->
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15814.735165434758!2d81.6872588!3d7.7169999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3afad03328e37603%3A0xc3f2832c66804a11!2sBatticaloa!5e0!3m2!1sen!2slk!4v1711818000000!5m2!1sen!2slk" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Flour & Flame</div>
+        <div class="footer-info">
+            <p>📍 Trinco Road, Batticaloa</p>
+            <p>📞 0768625368</p>
+            <p>✉️ flourandflame@gmail.com</p>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Flour & Flame Bakery. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Form submission handling
+        document.getElementById('bakeryContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // In a real app, you'd send this to a server. For now, we'll show a custom message.
+            this.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <h3 style="color: var(--orange-primary); margin-bottom: 1rem;">Message Sent!</h3>
+                    <p>Thank you for reaching out to Flour & Flame. We'll get back to you shortly.</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

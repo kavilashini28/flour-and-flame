@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Flour & Flame</title>
+    <!-- Google Fonts for a modern, elegant typography pair -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS Variables for Warm Bakery Theme --- */
+        :root {
+            --cream-bg: #FDF8F0;
+            --cream-card: #FFFFFF;
+            --brown-dark: #3E2723;
+            --brown-text: #5D4037;
+            --orange-primary: #D84315;
+            --orange-hover: #BF360C;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- Global Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--brown-text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Lora', serif;
+            color: var(--brown-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            background-color: var(--cream-card);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--orange-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--orange-primary);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--brown-dark);
+        }
+
+        /* --- About Page Specific Styles --- */
+        .page-header {
+            text-align: center;
+            padding: 4rem 1rem 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-header h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--orange-primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .about-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 2rem 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p.story {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .mission-vision-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .mv-card {
+            background-color: var(--cream-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--orange-primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .mv-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .mv-card h3 {
+            color: var(--orange-primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+        
+        /* Decorative element behind the image */
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--orange-primary);
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--brown-dark);
+            color: var(--cream-bg);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+            color: var(--orange-primary);
+        }
+
+        .footer-info p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+
+        .copyright {
+            opacity: 0.6;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image-wrapper {
+                order: -1; /* Puts image above text on mobile */
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--cream-card);
+                padding: 1rem 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Flour & Flame</div>
+            <div class="mobile-toggle" id="mobile-menu">
+                ☰
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>About Us</h1>
+    </section>
+
+    <!-- About Content Section -->
+    <section class="about-section">
+        
+        <div class="about-text">
+            <h2>Our Story</h2>
+            <p class="story">
+                Flour & Flame is a bakery located on Trinco Road, Batticaloa, known for fresh and delicious baked goods made daily. We pride ourselves on blending traditional baking methods with a touch of modern flair, ensuring every loaf, pastry, and cake is baked to perfection with love and the finest ingredients.
+            </p>
+
+            <div class="mission-vision-container">
+                <div class="mv-card">
+                    <h3>Our Mission</h3>
+                    <p>To provide fresh, high-quality bakery products with great taste, bringing joy to our customers' everyday lives through exceptional baked goods.</p>
+                </div>
+
+                <div class="mv-card">
+                    <h3>Our Vision</h3>
+                    <p>To become the most loved bakery in the area, recognized for our commitment to quality, community, and the timeless art of baking.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1556217477-d325251ece38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Baker working with fresh dough at Flour & Flame" class="about-image">
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Flour & Flame</div>
+            <div class="footer-info">
+                <p>📍 Trinco Road, Batticaloa</p>
+                <p>📞 0768625368</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Flour & Flame Bakery. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Simple JavaScript for Mobile Menu Toggle -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                mobileMenuBtn.innerHTML = '✕';
+            } else {
+                mobileMenuBtn.innerHTML = '☰';
+            }
+        });
+    </script>
+</body>
+</html>
